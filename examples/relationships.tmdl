@@ -1,0 +1,4 @@
+relationship rel_sales_customer
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer.CustomerKey
+	crossFilteringBehavior: bothDirections
