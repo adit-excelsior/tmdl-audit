@@ -2,3 +2,14 @@ relationship rel_sales_customer
 	fromColumn: Sales.CustomerKey
 	toColumn: Customer.CustomerKey
 	crossFilteringBehavior: bothDirections
+
+relationship rel_sales_shipdate
+	fromColumn: Sales.ShipDateKey
+	toColumn: Date.DateKey
+	isActive: false
+
+relationship rel_budget_product
+	fromColumn: Budget.ProductKey
+	toColumn: Product.ProductKey
+	fromCardinality: many
+	toCardinality: many

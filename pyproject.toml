@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tmdl-audit"
+version = "0.2.0"
+description = "Zero-dependency CI/CD linter and Markdown doc generator for Power BI TMDL semantic models"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Aditya Sornapudi" }
+]
+keywords = ["powerbi", "tmdl", "dax", "microsoft-fabric", "linter", "sarif", "ci-cd"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/adit-excelsior/tmdl-audit"
+Issues = "https://github.com/adit-excelsior/tmdl-audit/issues"
+
+[project.scripts]
+tmdl-audit = "tmdl_audit:main"
+
+[tool.setuptools]
+py-modules = ["tmdl_audit"]

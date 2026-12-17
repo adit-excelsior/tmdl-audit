@@ -1,1 +1,25 @@
+table Sales
 
+	/// Total revenue across all completed orders
+	measure 'Total Revenue' = SUM(Sales[Amount])
+		formatString: #,0.00
+
+	measure 'Margin %' =
+			IFERROR(
+				(SUM(Sales[Amount]) - SUM(Sales[Cost])) / SUM(Sales[Amount]),
+				0
+			)
+		formatString: 0.0%
+
+	measure 'High Value Sales' =
+			CALCULATE(
+				[Total Revenue],
+				FILTER(Sales, Sales[Amount] > 1000)
+			)
+
+	column CustomerKey
+		dataType: int64
+		summarizeBy: sum
+
+	column UnitPrice
+		dataType: double
